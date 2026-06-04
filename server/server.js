@@ -4,6 +4,7 @@ require("dotenv").config();
 const connectDB = require("./config/db");
 const userRoutes = require("./routes/userRoutes");
 const menuRoutes = require("./routes/menuRoutes");
+const orderRoutes = require("./routes/orderRoutes");
 
 const app = express();
 
@@ -17,6 +18,7 @@ connectDB();
 // 👇 ADD THIS
 app.use("/api/users", userRoutes);
 app.use("/api/menu", menuRoutes);
+app.use("/api/orders", orderRoutes);
 
 app.get("/", (req, res) => {
   res.send("Restaurant ERP API is running");
